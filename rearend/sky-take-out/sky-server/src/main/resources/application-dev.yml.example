@@ -1,0 +1,32 @@
+# ==========================================
+# 开发环境配置模板
+# 使用方式：复制为 application-dev.yml 并填写真实值
+# 注意：application-dev.yml 已在 .gitignore 中排除
+# ==========================================
+
+sky:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost          # 数据库地址
+    port: 3306               # 数据库端口
+    database: sky_take_out   # 数据库名
+    username: your_username  # 数据库用户名
+    password: your_password  # 数据库密码（不要提交真实值！）
+  alioss:
+    endpoint: oss-cn-beijing.aliyuncs.com
+    access-key-id: your_aliyun_ak       # 阿里云 AccessKey
+    access-key-secret: your_aliyun_sk   # 阿里云 SecretKey
+    bucket-name: your_bucket_name       # OSS Bucket 名称
+  redis:
+    host: localhost          # Redis 地址
+    port: 6379
+    password: your_redis_password
+    database: 0
+  wechat:
+    appid: your_wechat_appid           # 微信小程序 AppID
+    secret: your_wechat_app_secret     # 微信小程序 AppSecret
+  ai:
+    openai:
+      api-key: your_deepseek_api_key   # DeepSeek API Key
+  baidu:
+    ak: your_baidu_ak                  # 百度地图 AK
