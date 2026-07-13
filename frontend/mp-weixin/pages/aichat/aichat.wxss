@@ -1,0 +1,48 @@
+.chat-container{display:flex;flex-direction:column;height:100vh;background:#F8F8F8}
+
+/* ── 登录卡片 ── */
+.login-box{display:flex;flex-direction:column;align-items:center;padding-top:160rpx}
+.login-avatar{width:140rpx;height:140rpx;border-radius:50%;margin-bottom:30rpx}
+.login-title{font-size:40rpx;font-weight:600;color:#333;margin-bottom:16rpx}
+.login-desc{font-size:26rpx;color:#999;margin-bottom:40rpx}
+.login-input{width:500rpx;height:80rpx;border:2rpx solid #E95F3C;border-radius:16rpx;text-align:center;font-size:30rpx;margin-bottom:30rpx}
+.login-btn{width:500rpx;height:80rpx;line-height:80rpx;text-align:center;background:#E95F3C;color:#fff;border-radius:40rpx;font-size:30rpx;font-weight:500}
+.login-btn:active{opacity:.8}
+
+/* ── 消息列表 ── */
+.msg-list{flex:1;padding:20rpx 24rpx}
+.msg-inner{display:flex;flex-direction:column}
+
+.sys-tip{text-align:center;font-size:22rpx;color:#999;padding:16rpx 20rpx;margin:10rpx 0}
+
+.msg-row{display:flex;margin-bottom:28rpx;align-items:flex-start}
+.msg-left{flex-direction:row}
+.msg-right{flex-direction:row-reverse}
+
+.avatar{width:72rpx;height:72rpx;border-radius:50%;flex-shrink:0}
+.msg-left .avatar{margin-right:16rpx}
+.msg-right .avatar{margin-left:16rpx}
+
+.bubble{max-width:72%;padding:20rpx 24rpx;border-radius:16rpx;word-break:break-all}
+.bubble-ai{background:#fff;border-top-left-radius:4rpx}
+.bubble-user{background:#ffc200;border-top-right-radius:4rpx}
+.bubble-text{font-size:28rpx;line-height:44rpx;color:#333}
+
+/* ── 打字动画 ── */
+.typing-dots{display:flex;align-items:center;gap:10rpx;padding:8rpx 0}
+.dot{width:12rpx;height:12rpx;border-radius:50%;background:#ccc;animation:blink 1.4s infinite both}
+.dot:nth-child(2){animation-delay:.2s}
+.dot:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+
+/* ── 快捷操作 ── */
+.quick-bar{white-space:nowrap;padding:14rpx 20rpx;background:#fff;border-top:1rpx solid #EBEEF5}
+.quick-btn{display:inline-block;padding:12rpx 24rpx;margin-right:16rpx;background:#FFF7E6;border:1rpx solid #ffc200;border-radius:32rpx;font-size:24rpx;color:#333}
+.quick-btn:active{background:#ffc200}
+
+/* ── 输入栏 ── */
+.input-bar{display:flex;align-items:center;padding:16rpx 20rpx;padding-bottom:calc(16rpx + env(safe-area-inset-bottom));background:#fff;border-top:1rpx solid #EBEEF5}
+.msg-input{flex:1;height:72rpx;padding:0 24rpx;background:#F5F5F5;border-radius:36rpx;font-size:28rpx}
+.send-btn{width:120rpx;height:64rpx;line-height:64rpx;text-align:center;margin-left:16rpx;background:#ddd;border-radius:32rpx;font-size:26rpx;color:#999;flex-shrink:0}
+.send-btn.active{background:#ffc200;color:#333}
+.send-btn:active{opacity:.7}

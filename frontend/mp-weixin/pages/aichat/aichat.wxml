@@ -1,0 +1,64 @@
+<view class="chat-container">
+  <!-- 自动登录中 -->
+  <view wx:if="{{!isLoggedIn}}" class="login-box">
+    <image class="login-avatar" src="/static/icon.png" mode="aspectFill"></image>
+    <view class="login-title">AI 点餐助手</view>
+    <view wx:if="{{isLoggingIn}}" class="login-desc">正在登录...</view>
+    <view wx:else class="login-desc">登录失败</view>
+    <view wx:if="{{!isLoggingIn}}" class="login-btn" bindtap="autoLogin">重新登录</view>
+  </view>
+
+  <!-- 已登录：聊天界面 -->
+  <block wx:else>
+    <scroll-view class="msg-list" scroll-y="true" scroll-into-view="{{scrollToId}}" scroll-with-animation="true">
+      <view class="msg-inner">
+        <block wx:for="{{messages}}" wx:key="id">
+          <!-- 系统消息 -->
+          <view wx:if="{{item.role === 'system'}}" class="sys-tip">{{item.content}}</view>
+
+          <!-- AI 消息 -->
+          <view wx:elif="{{item.role === 'assistant'}}" class="msg-row msg-left">
+            <image class="avatar" src="/static/logo_ruiji.png" mode="aspectFill"></image>
+            <view class="bubble bubble-ai">
+              <text class="bubble-text" selectable="true">{{item.content}}</text>
+            </view>
+          </view>
+
+          <!-- 用户消息 -->
+          <view wx:elif="{{item.role === 'user'}}" class="msg-row msg-right">
+            <view class="bubble bubble-user">
+              <text class="bubble-text" selectable="true">{{item.content}}</text>
+            </view>
+            <image class="avatar" src="/static/btn_waiter_sel.png" mode="aspectFill"></image>
+          </view>
+        </block>
+
+        <!-- 加载动画 -->
+        <view wx:if="{{loading}}" class="msg-row msg-left">
+          <image class="avatar" src="/static/logo_ruiji.png" mode="aspectFill"></image>
+          <view class="bubble bubble-ai">
+            <view class="typing-dots">
+              <view class="dot"></view><view class="dot"></view><view class="dot"></view>
+            </view>
+          </view>
+        </view>
+
+        <view id="msg-bottom" style="height:20rpx;"></view>
+      </view>
+    </scroll-view>
+
+    <!-- 快捷操作 -->
+    <scroll-view class="quick-bar" scroll-x="true">
+      <view class="quick-btn" data-msg="帮我看看有什么好吃的" bindtap="onQuickMsg">🍽 浏览菜单</view>
+      <view class="quick-btn" data-msg="查看我的购物车" bindtap="onQuickMsg">🛒 购物车</view>
+      <view class="quick-btn" data-msg="帮我查询最近的订单" bindtap="onQuickMsg">📋 我的订单</view>
+      <view class="quick-btn" data-msg="店铺现在营业吗" bindtap="onQuickMsg">🏪 店铺状态</view>
+    </scroll-view>
+
+    <!-- 输入栏 -->
+    <view class="input-bar">
+      <input class="msg-input" placeholder="输入你想吃的..." value="{{inputText}}" confirm-type="send" bindinput="onInput" bindconfirm="onSend" adjust-position="{{true}}"/>
+      <view class="send-btn {{inputText ? 'active' : ''}}" bindtap="onSend">发送</view>
+    </view>
+  </block>
+</view>

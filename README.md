@@ -64,8 +64,9 @@ takeout_service/
 │   ├── sky.sql                 # 数据库初始化 SQL
 │   └── 数据库设计文档.md        # 数据库表结构说明
 ├── frontend/                    # 前端项目
-│   └── nginx-1.20.2/           # Nginx 部署配置（不含二进制）
-│       └── html/sky/           # Vue 构建产物
+│   ├── nginx-1.20.2/           # Nginx 部署配置（管理端 Web）
+│   │   └── html/sky/           # Vue 管理端（编译产物）
+│   └── mp-weixin/              # 微信小程序（uni-app → 用户端）
 ├── rearend/                     # 后端项目
 │   └── sky-take-out/           # Maven 多模块父工程
 │       ├── sky-common/         # 公共模块：常量、枚举、异常、工具类
@@ -125,6 +126,7 @@ mvn spring-boot:run
 |------|------|
 | http://localhost:8080/doc.html | Knife4j API 文档 |
 | http://localhost:8080 | 后端服务 |
+| `frontend/mp-weixin/` | 微信小程序（用微信开发者工具打开） |
 
 ---
 
