@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="frontend/nginx-1.20.2/html/sky/img/logo.38b01728.png" width="120" alt="logo">
-
-# 🍜 拾味 · 智能点餐服务平台
+# 🍜 美团 · 智能点餐服务平台
 
 *Sky Take-Out — O2O 外卖点餐一站式解决方案*
 
